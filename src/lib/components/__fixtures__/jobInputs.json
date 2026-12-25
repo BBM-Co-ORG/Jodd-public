@@ -1,0 +1,10 @@
+{
+  "_comment": "One JobInput per kind (plus the link ingest's \"Save the text without AI\"), exactly as the Make note and Studio dialogs send it to start_ai_job. jobInputWire.test.ts and StudioModal.test.ts check the dialogs send these; jobs::wire_tests::the_dialogs_job_inputs_deserialize (src-tauri/src/jobs/mod.rs) checks the backend reads every key. Change both sides together.",
+  "extract": { "kind": "extract", "account_id": "gmail:a@b.com", "source_text": "my notes", "source": { "kind": "pasted" }, "title_override": "My title" },
+  "workflow": { "kind": "workflow", "account_id": "gmail:a@b.com", "workflow": "summarize", "source_text": "my notes", "source": { "kind": "pasted" }, "title_override": null },
+  "append_extract": { "kind": "append_extract", "account_id": "gmail:a@b.com", "target_uuid": "target-uuid", "source_text": "my notes", "source": { "kind": "pasted" } },
+  "append_workflow": { "kind": "append_workflow", "account_id": "gmail:a@b.com", "workflow": "summarize", "target_uuid": "target-uuid", "source_text": "my notes", "source": { "kind": "pasted" } },
+  "ingest": { "kind": "ingest", "account_id": "gmail:a@b.com", "urls": ["https://youtu.be/jXtnhyro-QE"], "context_text": "my reason", "title_override": null, "mode": { "kind": "key_points" }, "source": { "kind": "pasted" } },
+  "ingest_without_ai": { "kind": "ingest", "account_id": "gmail:a@b.com", "urls": ["https://youtu.be/jXtnhyro-QE"], "context_text": "my reason", "title_override": null, "mode": { "kind": "transcript", "clean": false }, "source": { "kind": "pasted" }, "without_ai": true },
+  "studio": { "kind": "studio", "account_id": "gmail:a@b.com", "label": "Notes/Research", "output": "briefing", "focus": "", "uuids": ["u1", "u2"] }
+}
